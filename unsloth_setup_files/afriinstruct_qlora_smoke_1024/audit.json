@@ -1,0 +1,1174 @@
+{
+  "model": "unsloth/gemma-4-E2B-it-unsloth-bnb-4bit",
+  "revision": "0ae102ac289cc3f17500a607ad817849778b8ba7",
+  "seed": 3407,
+  "max_length": 1024,
+  "splits": {
+    "train": {
+      "selected": [
+        {
+          "lang": "yor",
+          "task": "Multitask",
+          "rows": 62
+        },
+        {
+          "lang": "fra-tir",
+          "task": "translation",
+          "rows": 4
+        },
+        {
+          "lang": "sna",
+          "task": "Multitask",
+          "rows": 63
+        },
+        {
+          "lang": "sna",
+          "task": "news_topic_classification",
+          "rows": 31
+        },
+        {
+          "lang": "zul-fra",
+          "task": "translation",
+          "rows": 4
+        },
+        {
+          "lang": "fra-sot",
+          "task": "translation",
+          "rows": 7
+        },
+        {
+          "lang": "hau",
+          "task": "news_topic_classification",
+          "rows": 48
+        },
+        {
+          "lang": "swa",
+          "task": "NER",
+          "rows": 31
+        },
+        {
+          "lang": "som-fra",
+          "task": "translation",
+          "rows": 5
+        },
+        {
+          "lang": "zul",
+          "task": "POS",
+          "rows": 63
+        },
+        {
+          "lang": "eng-swa",
+          "task": "translation",
+          "rows": 63
+        },
+        {
+          "lang": "ibo",
+          "task": "Sentiment Analysis",
+          "rows": 63
+        },
+        {
+          "lang": "nya",
+          "task": "NER",
+          "rows": 43
+        },
+        {
+          "lang": "ara",
+          "task": "QA",
+          "rows": 62
+        },
+        {
+          "lang": "kin",
+          "task": "Sentiment Analysis",
+          "rows": 62
+        },
+        {
+          "lang": "ibo",
+          "task": "NER",
+          "rows": 35
+        },
+        {
+          "lang": "hau",
+          "task": "NER",
+          "rows": 33
+        },
+        {
+          "lang": "kin-eng",
+          "task": "translation",
+          "rows": 7
+        },
+        {
+          "lang": "yor",
+          "task": "news_topic_classification",
+          "rows": 32
+        },
+        {
+          "lang": "sna",
+          "task": "NER",
+          "rows": 42
+        },
+        {
+          "lang": "eng-yor",
+          "task": "translation",
+          "rows": 62
+        },
+        {
+          "lang": "swa-eng",
+          "task": "translation",
+          "rows": 63
+        },
+        {
+          "lang": "kin",
+          "task": "POS",
+          "rows": 4
+        },
+        {
+          "lang": "kin",
+          "task": "Multitask",
+          "rows": 63
+        },
+        {
+          "lang": "amh",
+          "task": "Sentiment Analysis",
+          "rows": 63
+        },
+        {
+          "lang": "sot",
+          "task": "Multitask",
+          "rows": 62
+        },
+        {
+          "lang": "yor",
+          "task": "NER",
+          "rows": 33
+        },
+        {
+          "lang": "fra",
+          "task": "news_topic_classification",
+          "rows": 39
+        },
+        {
+          "lang": "amh-eng",
+          "task": "translation",
+          "rows": 5
+        },
+        {
+          "lang": "ara",
+          "task": "Summarization",
+          "rows": 32
+        },
+        {
+          "lang": "hau",
+          "task": "Summarization",
+          "rows": 25
+        },
+        {
+          "lang": "xho",
+          "task": "POS",
+          "rows": 6
+        },
+        {
+          "lang": "eng",
+          "task": "Sentiment Analysis",
+          "rows": 29
+        },
+        {
+          "lang": "orm",
+          "task": "news_topic_classification",
+          "rows": 26
+        },
+        {
+          "lang": "yor",
+          "task": "POS",
+          "rows": 5
+        },
+        {
+          "lang": "ibo",
+          "task": "Summarization",
+          "rows": 14
+        },
+        {
+          "lang": "eng-hau",
+          "task": "translation",
+          "rows": 38
+        },
+        {
+          "lang": "yor-eng",
+          "task": "translation",
+          "rows": 57
+        },
+        {
+          "lang": "orm",
+          "task": "Summarization",
+          "rows": 16
+        },
+        {
+          "lang": "swa",
+          "task": "Summarization",
+          "rows": 39
+        },
+        {
+          "lang": "xho",
+          "task": "NER",
+          "rows": 28
+        },
+        {
+          "lang": "zul",
+          "task": "NER",
+          "rows": 25
+        },
+        {
+          "lang": "xho",
+          "task": "Multitask",
+          "rows": 63
+        },
+        {
+          "lang": "swa",
+          "task": "Sentiment Analysis",
+          "rows": 60
+        },
+        {
+          "lang": "swa",
+          "task": "news_topic_classification",
+          "rows": 48
+        },
+        {
+          "lang": "fra-afr",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "eng",
+          "task": "news_topic_classification",
+          "rows": 63
+        },
+        {
+          "lang": "amh",
+          "task": "Summarization",
+          "rows": 8
+        },
+        {
+          "lang": "ibo",
+          "task": "news_topic_classification",
+          "rows": 38
+        },
+        {
+          "lang": "swa",
+          "task": "QA",
+          "rows": 10
+        },
+        {
+          "lang": "amh",
+          "task": "news_topic_classification",
+          "rows": 38
+        },
+        {
+          "lang": "yor",
+          "task": "Sentiment Analysis",
+          "rows": 63
+        },
+        {
+          "lang": "sot-eng",
+          "task": "translation",
+          "rows": 6
+        },
+        {
+          "lang": "swa",
+          "task": "Multitask",
+          "rows": 63
+        },
+        {
+          "lang": "fra-sna",
+          "task": "translation",
+          "rows": 7
+        },
+        {
+          "lang": "fra-xho",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "por",
+          "task": "Sentiment Analysis",
+          "rows": 63
+        },
+        {
+          "lang": "ibo",
+          "task": "Multitask",
+          "rows": 62
+        },
+        {
+          "lang": "eng-ibo",
+          "task": "translation",
+          "rows": 20
+        },
+        {
+          "lang": "yor-fra",
+          "task": "translation",
+          "rows": 5
+        },
+        {
+          "lang": "hau-eng",
+          "task": "translation",
+          "rows": 28
+        },
+        {
+          "lang": "eng",
+          "task": "QA",
+          "rows": 63
+        },
+        {
+          "lang": "nya-eng",
+          "task": "translation",
+          "rows": 7
+        },
+        {
+          "lang": "eng-amh",
+          "task": "translation",
+          "rows": 9
+        },
+        {
+          "lang": "yor",
+          "task": "Summarization",
+          "rows": 21
+        },
+        {
+          "lang": "zul",
+          "task": "Multitask",
+          "rows": 63
+        },
+        {
+          "lang": "eng-fra",
+          "task": "translation",
+          "rows": 11
+        },
+        {
+          "lang": "kin",
+          "task": "NER",
+          "rows": 38
+        },
+        {
+          "lang": "ara-eng",
+          "task": "translation",
+          "rows": 6
+        },
+        {
+          "lang": "hau",
+          "task": "POS",
+          "rows": 4
+        },
+        {
+          "lang": "fra-zul",
+          "task": "translation",
+          "rows": 12
+        },
+        {
+          "lang": "xho",
+          "task": "news_topic_classification",
+          "rows": 28
+        },
+        {
+          "lang": "eng-nya",
+          "task": "translation",
+          "rows": 11
+        },
+        {
+          "lang": "eng-tir",
+          "task": "translation",
+          "rows": 7
+        },
+        {
+          "lang": "fra-ara",
+          "task": "translation",
+          "rows": 11
+        },
+        {
+          "lang": "eng-xho",
+          "task": "translation",
+          "rows": 11
+        },
+        {
+          "lang": "amh-fra",
+          "task": "translation",
+          "rows": 6
+        },
+        {
+          "lang": "tir",
+          "task": "Summarization",
+          "rows": 10
+        },
+        {
+          "lang": "eng-eng",
+          "task": "translation",
+          "rows": 11
+        },
+        {
+          "lang": "nya-fra",
+          "task": "translation",
+          "rows": 5
+        },
+        {
+          "lang": "nya",
+          "task": "Multitask",
+          "rows": 62
+        },
+        {
+          "lang": "afr-fra",
+          "task": "translation",
+          "rows": 4
+        },
+        {
+          "lang": "fra-por",
+          "task": "translation",
+          "rows": 6
+        },
+        {
+          "lang": "som-eng",
+          "task": "translation",
+          "rows": 8
+        },
+        {
+          "lang": "hau",
+          "task": "Sentiment Analysis",
+          "rows": 62
+        },
+        {
+          "lang": "fra-amh",
+          "task": "translation",
+          "rows": 5
+        },
+        {
+          "lang": "fra-fra",
+          "task": "translation",
+          "rows": 17
+        },
+        {
+          "lang": "eng-por",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "zul-eng",
+          "task": "translation",
+          "rows": 11
+        },
+        {
+          "lang": "eng",
+          "task": "Summarization",
+          "rows": 45
+        },
+        {
+          "lang": "som",
+          "task": "news_topic_classification",
+          "rows": 38
+        },
+        {
+          "lang": "fra-ibo",
+          "task": "translation",
+          "rows": 6
+        },
+        {
+          "lang": "por",
+          "task": "Summarization",
+          "rows": 21
+        },
+        {
+          "lang": "fra-kin",
+          "task": "translation",
+          "rows": 9
+        },
+        {
+          "lang": "sot-fra",
+          "task": "translation",
+          "rows": 7
+        },
+        {
+          "lang": "ara-fra",
+          "task": "translation",
+          "rows": 5
+        },
+        {
+          "lang": "eng-ara",
+          "task": "translation",
+          "rows": 6
+        },
+        {
+          "lang": "fra-nya",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "sna-fra",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "ibo-eng",
+          "task": "translation",
+          "rows": 30
+        },
+        {
+          "lang": "fra-som",
+          "task": "translation",
+          "rows": 3
+        },
+        {
+          "lang": "xho-fra",
+          "task": "translation",
+          "rows": 3
+        },
+        {
+          "lang": "ibo-fra",
+          "task": "translation",
+          "rows": 4
+        },
+        {
+          "lang": "tir-eng",
+          "task": "translation",
+          "rows": 12
+        },
+        {
+          "lang": "afr-eng",
+          "task": "translation",
+          "rows": 7
+        },
+        {
+          "lang": "eng-zul",
+          "task": "translation",
+          "rows": 21
+        },
+        {
+          "lang": "tir",
+          "task": "news_topic_classification",
+          "rows": 16
+        },
+        {
+          "lang": "por-fra",
+          "task": "translation",
+          "rows": 3
+        },
+        {
+          "lang": "xho-eng",
+          "task": "translation",
+          "rows": 3
+        },
+        {
+          "lang": "fra-hau",
+          "task": "translation",
+          "rows": 7
+        },
+        {
+          "lang": "fra-swa",
+          "task": "translation",
+          "rows": 3
+        },
+        {
+          "lang": "swa-fra",
+          "task": "translation",
+          "rows": 3
+        },
+        {
+          "lang": "ibo",
+          "task": "POS",
+          "rows": 4
+        },
+        {
+          "lang": "eng-kin",
+          "task": "translation",
+          "rows": 9
+        },
+        {
+          "lang": "tir-fra",
+          "task": "translation",
+          "rows": 12
+        },
+        {
+          "lang": "eng-sna",
+          "task": "translation",
+          "rows": 9
+        },
+        {
+          "lang": "kin-fra",
+          "task": "translation",
+          "rows": 3
+        },
+        {
+          "lang": "eng-sot",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "eng-afr",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "sna",
+          "task": "POS",
+          "rows": 3
+        },
+        {
+          "lang": "por-eng",
+          "task": "translation",
+          "rows": 5
+        },
+        {
+          "lang": "eng-som",
+          "task": "translation",
+          "rows": 6
+        },
+        {
+          "lang": "hau-fra",
+          "task": "translation",
+          "rows": 4
+        },
+        {
+          "lang": "fra-eng",
+          "task": "translation",
+          "rows": 10
+        },
+        {
+          "lang": "swa",
+          "task": "POS",
+          "rows": 5
+        },
+        {
+          "lang": "sna-eng",
+          "task": "translation",
+          "rows": 11
+        },
+        {
+          "lang": "fra-yor",
+          "task": "translation",
+          "rows": 3
+        },
+        {
+          "lang": "nya",
+          "task": "POS",
+          "rows": 3
+        }
+      ],
+      "over_limit_candidates": [
+        {
+          "lang": "amh",
+          "task": "Summarization",
+          "rows": 15
+        },
+        {
+          "lang": "ara",
+          "task": "QA",
+          "rows": 2
+        },
+        {
+          "lang": "ara",
+          "task": "Summarization",
+          "rows": 26
+        },
+        {
+          "lang": "eng",
+          "task": "Summarization",
+          "rows": 22
+        },
+        {
+          "lang": "hau",
+          "task": "Summarization",
+          "rows": 5
+        },
+        {
+          "lang": "ibo",
+          "task": "Multitask",
+          "rows": 9
+        },
+        {
+          "lang": "ibo",
+          "task": "Summarization",
+          "rows": 6
+        },
+        {
+          "lang": "por",
+          "task": "Summarization",
+          "rows": 31
+        },
+        {
+          "lang": "orm",
+          "task": "Summarization",
+          "rows": 21
+        },
+        {
+          "lang": "swa",
+          "task": "Multitask",
+          "rows": 9
+        },
+        {
+          "lang": "tir",
+          "task": "Summarization",
+          "rows": 12
+        },
+        {
+          "lang": "swa",
+          "task": "Summarization",
+          "rows": 13
+        },
+        {
+          "lang": "yor",
+          "task": "Multitask",
+          "rows": 28
+        },
+        {
+          "lang": "yor",
+          "task": "Summarization",
+          "rows": 7
+        }
+      ],
+      "over_limit_count": 206,
+      "max_selected_tokens": 1024
+    },
+    "validation": {
+      "selected": [
+        {
+          "lang": "nya",
+          "task": "Multitask",
+          "rows": 69
+        },
+        {
+          "lang": "xho",
+          "task": "Multitask",
+          "rows": 70
+        },
+        {
+          "lang": "ara",
+          "task": "QA",
+          "rows": 69
+        },
+        {
+          "lang": "yor",
+          "task": "Sentiment Analysis",
+          "rows": 36
+        },
+        {
+          "lang": "swa",
+          "task": "Multitask",
+          "rows": 70
+        },
+        {
+          "lang": "sot",
+          "task": "Multitask",
+          "rows": 70
+        },
+        {
+          "lang": "eng",
+          "task": "QA",
+          "rows": 32
+        },
+        {
+          "lang": "ibo",
+          "task": "Multitask",
+          "rows": 70
+        },
+        {
+          "lang": "sna",
+          "task": "Multitask",
+          "rows": 70
+        },
+        {
+          "lang": "yor",
+          "task": "Multitask",
+          "rows": 70
+        },
+        {
+          "lang": "ibo",
+          "task": "Sentiment Analysis",
+          "rows": 18
+        },
+        {
+          "lang": "yor-eng",
+          "task": "translation",
+          "rows": 7
+        },
+        {
+          "lang": "hau",
+          "task": "Sentiment Analysis",
+          "rows": 35
+        },
+        {
+          "lang": "hau-eng",
+          "task": "translation",
+          "rows": 6
+        },
+        {
+          "lang": "eng-swa",
+          "task": "translation",
+          "rows": 5
+        },
+        {
+          "lang": "eng",
+          "task": "news_topic_classification",
+          "rows": 6
+        },
+        {
+          "lang": "yor",
+          "task": "Summarization",
+          "rows": 3
+        },
+        {
+          "lang": "zul",
+          "task": "Multitask",
+          "rows": 69
+        },
+        {
+          "lang": "ara",
+          "task": "Summarization",
+          "rows": 5
+        },
+        {
+          "lang": "swa-eng",
+          "task": "translation",
+          "rows": 7
+        },
+        {
+          "lang": "kin",
+          "task": "Multitask",
+          "rows": 70
+        },
+        {
+          "lang": "amh",
+          "task": "Sentiment Analysis",
+          "rows": 20
+        },
+        {
+          "lang": "swa",
+          "task": "news_topic_classification",
+          "rows": 5
+        },
+        {
+          "lang": "kin-eng",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "swa",
+          "task": "QA",
+          "rows": 1
+        },
+        {
+          "lang": "som",
+          "task": "news_topic_classification",
+          "rows": 4
+        },
+        {
+          "lang": "swa",
+          "task": "Sentiment Analysis",
+          "rows": 4
+        },
+        {
+          "lang": "por-eng",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "ara-eng",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "xho",
+          "task": "NER",
+          "rows": 8
+        },
+        {
+          "lang": "hau",
+          "task": "news_topic_classification",
+          "rows": 4
+        },
+        {
+          "lang": "fra-fra",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "swa",
+          "task": "NER",
+          "rows": 4
+        },
+        {
+          "lang": "kin",
+          "task": "Sentiment Analysis",
+          "rows": 7
+        },
+        {
+          "lang": "zul",
+          "task": "NER",
+          "rows": 5
+        },
+        {
+          "lang": "hau",
+          "task": "NER",
+          "rows": 2
+        },
+        {
+          "lang": "eng-amh",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "sna",
+          "task": "news_topic_classification",
+          "rows": 3
+        },
+        {
+          "lang": "kin",
+          "task": "NER",
+          "rows": 3
+        },
+        {
+          "lang": "yor",
+          "task": "NER",
+          "rows": 3
+        },
+        {
+          "lang": "xho-fra",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "fra-eng",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "ibo-eng",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "tir",
+          "task": "news_topic_classification",
+          "rows": 2
+        },
+        {
+          "lang": "xho-eng",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "eng",
+          "task": "Summarization",
+          "rows": 2
+        },
+        {
+          "lang": "orm",
+          "task": "news_topic_classification",
+          "rows": 1
+        },
+        {
+          "lang": "ibo",
+          "task": "NER",
+          "rows": 1
+        },
+        {
+          "lang": "eng-hau",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "yor",
+          "task": "news_topic_classification",
+          "rows": 3
+        },
+        {
+          "lang": "eng-yor",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "sna",
+          "task": "NER",
+          "rows": 3
+        },
+        {
+          "lang": "orm",
+          "task": "Summarization",
+          "rows": 2
+        },
+        {
+          "lang": "ibo",
+          "task": "POS",
+          "rows": 1
+        },
+        {
+          "lang": "nya-eng",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "kin",
+          "task": "POS",
+          "rows": 2
+        },
+        {
+          "lang": "eng-xho",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "xho",
+          "task": "news_topic_classification",
+          "rows": 2
+        },
+        {
+          "lang": "nya-fra",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "zul-eng",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "eng",
+          "task": "Sentiment Analysis",
+          "rows": 2
+        },
+        {
+          "lang": "sot-eng",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "eng-eng",
+          "task": "translation",
+          "rows": 3
+        },
+        {
+          "lang": "fra",
+          "task": "news_topic_classification",
+          "rows": 2
+        },
+        {
+          "lang": "fra-sot",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "swa",
+          "task": "Summarization",
+          "rows": 2
+        },
+        {
+          "lang": "por",
+          "task": "Summarization",
+          "rows": 1
+        },
+        {
+          "lang": "tir",
+          "task": "Summarization",
+          "rows": 1
+        },
+        {
+          "lang": "fra-zul",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "eng-sna",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "amh-fra",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "eng-zul",
+          "task": "translation",
+          "rows": 2
+        },
+        {
+          "lang": "ibo-fra",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "eng-ibo",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "nya",
+          "task": "NER",
+          "rows": 1
+        },
+        {
+          "lang": "hau",
+          "task": "Summarization",
+          "rows": 1
+        },
+        {
+          "lang": "sna-eng",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "fra-hau",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "sot-fra",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "eng-fra",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "fra-som",
+          "task": "translation",
+          "rows": 1
+        },
+        {
+          "lang": "fra-ara",
+          "task": "translation",
+          "rows": 1
+        }
+      ],
+      "over_limit_candidates": [
+        {
+          "lang": "amh",
+          "task": "Summarization",
+          "rows": 1
+        },
+        {
+          "lang": "ara",
+          "task": "Summarization",
+          "rows": 1
+        },
+        {
+          "lang": "orm",
+          "task": "Summarization",
+          "rows": 3
+        },
+        {
+          "lang": "por",
+          "task": "Summarization",
+          "rows": 1
+        },
+        {
+          "lang": "yor",
+          "task": "Summarization",
+          "rows": 2
+        },
+        {
+          "lang": "yor",
+          "task": "Multitask",
+          "rows": 2
+        }
+      ],
+      "over_limit_count": 10,
+      "max_selected_tokens": 1007
+    }
+  }
+}

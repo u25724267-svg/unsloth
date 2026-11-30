@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: LGPL-3.0-only
+"""Prepare, qualify, and run the 1,000-step Unsloth AfriInstruct QLoRA job."""
+
+import argparse
+import json
+import os
+from bisect import bisect_left
+from pathlib import Path
+from random import Random
+from tempfile import TemporaryDirectory
+
+from gemma4_e2b_afriinstruct_qlora_smoke import (
+    INSTRUCTION, MODEL, RESPONSE, REVISION, ROOT, SAMPLES, SEED, SOURCE, encode,
+)
+
+
+CONTEXT = 4096
+STEPS = 1000
+ACCUMULATION = 4
+CANDIDATES = 220_000
+DATA_DIR = ROOT / "unsloth_setup_files" / "afriinstruct_qlora_full_4096"
+OUTPUT_DIR = ROOT / "outputs" / "gemma4-e2b-afriinstruct-qlora-1k"
+
+
+def token_features():
+    from datasets import Features, Sequence, Value
+
+    return Features({"input_ids": Sequence(Value("int32")), "token_type_ids": Sequence(Value("int8"))})
+
+
+def tokenize(rows, tokenizer):
+    ids = encode(rows, tokenizer)
+    if any(row[0] != tokenizer.bos_token_id or row.count(tokenizer.bos_token_id) != 1 for row in ids):
+        raise ValueError("Expected exactly one BOS token per conversation")
+    kept = [row for row in ids if len(row) <= CONTEXT]
+    return {"input_ids": kept, "token_type_ids": [[0] * len(row) for row in kept]}, len(ids) - len(kept)
+
+
+def prepare(data_dir):
+    from unsloth.chat_templates import get_chat_template
+    from datasets import Dataset
+    from pyarrow.parquet import ParquetFile
+    from transformers import AutoTokenizer
+
+    if data_dir.exists():
+        raise FileExistsError(f"Prepared data directory already exists: {data_dir}")
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
+    tokenizer = get_chat_template(tokenizer, chat_template="gemma-4", patch_saving=False)
+    path = SOURCE / "studio_train_4096.parquet"
+    rng = Random(SEED)
+    train = {"input_ids": [], "token_type_ids": []}
+    excluded = 0
+    with ParquetFile(path) as parquet:
+        source_count = parquet.metadata.num_rows
+        selected = sorted(rng.sample(range(source_count), CANDIDATES))
+        offset = start = 0
+        for group_id in range(parquet.num_row_groups):
+            end = offset + parquet.metadata.row_group(group_id).num_rows
+            stop = bisect_left(selected, end, lo=start)
+            if start != stop:
+                group = parquet.read_row_group(group_id, columns=["messages"])
+                rows = group.take([i - offset for i in selected[start:stop]]).to_pylist()
+                for i in range(0, len(rows), 512):
+                    encoded, dropped = tokenize(rows[i:i + 512], tokenizer)
+                    excluded += dropped
+                    for column in train:
+                        train[column].extend(encoded[column])
+            start, offset = stop, end
+            if (group_id + 1) % 50 == 0:
+                print(f"Read {group_id + 1}/{parquet.num_row_groups} row groups, encoded {len(train['input_ids']):,} rows", flush=True)
+
+    dev_path = SAMPLES / "validation.jsonl"
+    dev_rows = [json.loads(line) for line in dev_path.read_text().splitlines()]
+    validation, dropped = tokenize(dev_rows, tokenizer)
+    if len(dev_rows) != 1000 or dropped:
+        raise ValueError("Expected all 1,000 frozen validation rows to fit")
+
+    data_dir.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".qlora-full-", dir=data_dir.parent) as temporary:
+        result = Path(temporary) / "prepared"
+        Dataset.from_dict(train, features=token_features()).shuffle(seed=SEED).flatten_indices().save_to_disk(result / "train")
+        Dataset.from_dict(validation, features=token_features()).save_to_disk(result / "validation")
+        audit = {
+            "model": MODEL, "revision": REVISION, "template": "gemma-4", "seed": SEED,
+            "max_length": CONTEXT, "train_source": str(path), "train_source_rows": source_count,
+            "train_candidates": CANDIDATES, "train_rows": len(train["input_ids"]),
+            "over_context_rows": excluded, "validation_source": str(dev_path), "validation_rows": len(dev_rows),
+        }
+        (result / "audit.json").write_text(json.dumps(audit, indent=2) + "\n")
+        os.rename(result, data_dir)
+    print(f"Prepared {audit['train_rows']:,} training rows and {len(dev_rows):,} validation rows in {data_dir}")
+
+
+def run(data_dir, output_dir, qualify=False, resume=None):
+    from unsloth import FastModel
+    from unsloth.chat_templates import get_chat_template, train_on_responses_only
+    import torch
+    from datasets import load_from_disk
+    from trl import SFTConfig, SFTTrainer
+
+    if torch.cuda.device_count() != 1 or not torch.cuda.is_bf16_supported():
+        raise RuntimeError("Expose one BF16-capable CUDA GPU with CUDA_VISIBLE_DEVICES")
+    steps = 8 if qualify else STEPS
+    if resume is None and output_dir.exists() and any(output_dir.iterdir()):
+        raise ValueError(f"{output_dir} already contains a run. Supply a checkpoint to resume or choose a new output directory.")
+    if resume is not None:
+        for name in ("trainer_state.json", "optimizer.pt", "scheduler.pt", "adapter_model.safetensors"):
+            if not (resume / name).is_file():
+                raise ValueError(f"Incomplete checkpoint: {resume / name}")
+        state = json.loads((resume / "trainer_state.json").read_text())
+        if state["max_steps"] != steps or state["global_step"] >= steps:
+            raise ValueError(f"Checkpoint must be from an unfinished {steps}-step run")
+    audit = json.loads((data_dir / "audit.json").read_text())
+    if (audit["revision"], audit["max_length"], audit["seed"]) != (REVISION, CONTEXT, SEED):
+        raise ValueError("Prepared data does not match the pinned QLoRA run settings")
+    train_set = load_from_disk(data_dir / "train")
+    eval_set = load_from_disk(data_dir / "validation")
+    if qualify:
+        eval_set = eval_set.select(range(64))
+
+    model, processor = FastModel.from_pretrained(
+        model_name=MODEL, revision=REVISION, use_exact_model_name=True, max_seq_length=CONTEXT,
+        dtype=torch.bfloat16, load_in_4bit=True, load_in_16bit=False, full_finetuning=False,
+    )
+    model = FastModel.get_peft_model(
+        model, finetune_vision_layers=False, finetune_audio_layers=False,
+        finetune_language_layers=True, finetune_attention_modules=True, finetune_mlp_modules=True,
+        r=8, lora_alpha=8, lora_dropout=0, bias="none", random_state=SEED,
+    )
+    if not any(param.__class__.__name__ == "Params4bit" for param in model.parameters()):
+        raise RuntimeError("Expected bitsandbytes 4-bit base weights")
+    model.peft_config["default"].revision = REVISION
+    processor = get_chat_template(processor, chat_template="gemma-4")
+    tokenizer = getattr(processor, "tokenizer", processor)
+    interval = steps if qualify else 100
+    trainer = SFTTrainer(
+        model=model, processing_class=tokenizer, train_dataset=train_set, eval_dataset=eval_set,
+        args=SFTConfig(
+            output_dir=str(output_dir), max_length=CONTEXT, packing=True, packing_strategy="bfd", eval_packing=False,
+            bf16=True, per_device_train_batch_size=1, gradient_accumulation_steps=ACCUMULATION,
+            per_device_eval_batch_size=4, max_steps=steps, warmup_steps=1 if qualify else 50,
+            learning_rate=2e-5, optim="adamw_8bit", weight_decay=0.001, lr_scheduler_type="linear",
+            logging_steps=1 if qualify else 10, seed=SEED, data_seed=SEED,
+            eval_strategy="steps", eval_steps=interval, eval_on_start=not qualify,
+            save_strategy="steps", save_steps=interval,
+            save_total_limit=3, prediction_loss_only=True, include_num_input_tokens_seen="non_padding",
+            report_to="none",
+        ),
+    )
+    if not trainer.args.packing or "seq_lengths" not in trainer.train_dataset.column_names:
+        raise RuntimeError("Unsloth did not enable boundary-aware packing")
+    trainer = train_on_responses_only(trainer, instruction_part=INSTRUCTION, response_part=RESPONSE)
+    if len(trainer.train_dataset) < STEPS * ACCUMULATION:
+        raise RuntimeError("Insufficient packed batches for the step budget without replaying examples")
+    for index in range(min(16, len(trainer.train_dataset))):
+        row = trainer.train_dataset[index]
+        offset = 0
+        for length in row["seq_lengths"]:
+            labels = row["labels"][offset:offset + length]
+            if labels[0] != -100 or all(label == -100 for label in labels):
+                raise RuntimeError("A packed conversation has unexpected assistant labels")
+            offset += length
+    print(f"Ready: {len(trainer.train_dataset):,} packs and {len(trainer.eval_dataset):,} validation rows", flush=True)
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    report = {"data": audit, "train_packs": len(trainer.train_dataset), "training_args": trainer.args.to_dict()}
+    (output_dir / "run_config.json").write_text(json.dumps(report, indent=2) + "\n")
+    torch.cuda.reset_peak_memory_stats()
+    result = trainer.train(resume_from_checkpoint=str(resume) if resume else None)
+    result.metrics["peak_allocated_gib"] = torch.cuda.max_memory_allocated() / 2**30
+    result.metrics["peak_reserved_gib"] = torch.cuda.max_memory_reserved() / 2**30
+    trainer.save_metrics("train", result.metrics)
+    trainer.save_state()
+    trainer.save_model(str(output_dir / "final_adapter"))
+    processor.save_pretrained(str(output_dir / "final_adapter"))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=["prepare", "qualify", "train"])
+    parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--resume-from-checkpoint", type=Path)
+    args = parser.parse_args()
+    if args.mode == "prepare":
+        prepare(args.data_dir)
+    else:
+        qualify = args.mode == "qualify"
+        destination = OUTPUT_DIR.with_name(OUTPUT_DIR.name + "-qualification") if qualify else OUTPUT_DIR
+        run(args.data_dir, args.output_dir or destination, qualify, args.resume_from_checkpoint)

@@ -1,0 +1,61 @@
+# Unsloth Studio preset for the original NeMo AfriInstruct 1,000-step run.
+# In Studio, select google/gemma-4-E2B-it and LoRA, choose a single BF16-capable
+# GPU, attach the ChatML training and evaluation datasets, then upload this YAML.
+# unsloth/gemma-4-E2B-it is the Unsloth-published option. Record the resolved
+# model ID and revision for each comparison. The historic NeMo run used Google
+# revision 9dbdf8a839e4e9e0eb56ed80cc8886661d3817cf.
+#
+# To check the import with the 64-row file, set Max Steps to 20, Warmup Steps
+# to 1, and Eval Steps to 1.0 in Studio. Use the same training manifest and
+# eval data on both frameworks for the timed comparison.
+
+training:
+  max_seq_length: 4096
+  num_epochs: 0
+  max_steps: 1000
+  batch_size: 1
+  gradient_accumulation_steps: 8
+  optim: adamw_torch
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  lr_scheduler_type: cosine
+  warmup_steps: 50
+  random_seed: 42
+  packing: true
+  train_on_completions: true
+  gradient_checkpointing: false
+  offload_layers: 0
+  save_steps: 100
+  # Studio uses a fraction of total steps for evaluation. At 1,000 steps, 0.1
+  # evaluates every 100 steps.
+  eval_steps: 0.1
+  early_stopping_patience: 0
+  # NeMo used AdamW betas (0.9, 0.95), a cosine floor of 2e-5, and its own
+  # packing and fused loss. Studio's preset importer leaves these to its runtime.
+
+lora:
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.0
+  use_rslora: false
+  use_loftq: false
+  use_dora: false
+  finetune_vision_layers: false
+  finetune_language_layers: true
+  finetune_attention_modules: true
+  finetune_mlp_modules: true
+  # Studio text-path targets. NeMo also adapted the per-layer input gates and
+  # projections, so compare the saved target list and trainable parameter count.
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+logging:
+  enable_wandb: false
+  enable_tensorboard: false
+  log_frequency: 10

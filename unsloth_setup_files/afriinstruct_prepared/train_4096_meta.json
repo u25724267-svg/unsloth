@@ -1,0 +1,9 @@
+{
+  "afriinstruct_shared_train_4096": {
+    "file_name": "studio_train_4096.jsonl",
+    "columns": {
+      "messages": "messages"
+    },
+    "sample_ratio": 1.0
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "source": "e2b-full-v1",
+  "tokenizer": "google/gemma-4-E2B-it",
+  "tokenizer_revision": "3e22461f65e89153144f8adb70e3b8c2cc9845a7",
+  "template": "gemma-4",
+  "max_seq_length": 4096,
+  "reserved_tokens_checked": [
+    "<bos>",
+    "<eos>",
+    "<pad>",
+    "<|turn>",
+    "<turn|>",
+    "<|channel>",
+    "<channel|>",
+    "<|think|>",
+    "<|image|>",
+    "<|audio|>",
+    "<|video|>",
+    "<|tool_call>",
+    "<tool_call|>",
+    "<|tool_response>",
+    "<tool_response|>"
+  ],
+  "splits": {
+    "train": {
+      "source_rows": 8708033,
+      "rendered_over_context": 1338,
+      "archived_over_context": 1326,
+      "prepared_rows": 8706695,
+      "over_context": 1338,
+      "max_prepared_rendered_tokens": 4096,
+      "parquet_bytes": 1217916045,
+      "parquet_sha256": "8f3ba65f397ace5361366ca60f084203105df6a51b2b32747433bd7a2698fcb1",
+      "template_sample_rows_checked": 576,
+      "source_shards": 288,
+      "manifest_shards": 288
+    },
+    "validation": {
+      "source_rows": 87640,
+      "rendered_over_context": 15,
+      "archived_over_context": 15,
+      "prepared_rows": 87625,
+      "over_context": 15,
+      "max_prepared_rendered_tokens": 4067,
+      "parquet_bytes": 12647353,
+      "parquet_sha256": "d10b61db530852e96a2807af569eeeeeaa52c768f2158e089178b771fae1cf63",
+      "template_sample_rows_checked": 256,
+      "source_shards": 128,
+      "manifest_shards": 128
+    }
+  },
+  "source_metadata_sha256": {
+    "train_meta.json": "425d5f96bbbd367456f4660d898dfd82631ae475033f3def9f2f82167302c6d6",
+    "validation_meta.json": "26f0781c2cc91ae488549796b2aea63eca5a88cef88e149ca8a2557e9e1ff506",
+    "summary.json": "cb539a4775a60f14f27cde5ec4291897bd93d46f50e0601079e208345feb4542"
+  }
+}

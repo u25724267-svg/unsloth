@@ -1,0 +1,14 @@
+{
+  "model": "unsloth/gemma-4-E2B-it-unsloth-bnb-4bit",
+  "revision": "0ae102ac289cc3f17500a607ad817849778b8ba7",
+  "template": "gemma-4",
+  "seed": 3407,
+  "max_length": 4096,
+  "train_source": "/home/casper/AfirkaLLM/unsloth/unsloth_setup_files/afriinstruct_full_studio_4096/studio_train_4096.parquet",
+  "train_source_rows": 8706695,
+  "train_candidates": 220000,
+  "train_rows": 220000,
+  "over_context_rows": 0,
+  "validation_source": "/home/casper/AfirkaLLM/unsloth/unsloth_setup_files/afriinstruct_qlora_smoke_1024/validation.jsonl",
+  "validation_rows": 1000
+}
