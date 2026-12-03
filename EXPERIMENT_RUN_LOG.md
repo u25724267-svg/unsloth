@@ -12,6 +12,7 @@ Use one row per run. For new runs, the last column can link to a manifest with t
 
 | Run ID | Work | Machine / GPU | Status · updated UTC | Provenance, result, or handoff |
 | --- | --- | --- | --- | --- |
+| `gemma4-e4b-afriinstruct-k6-v2-qlora-a100-20261203` | Gemma 4 E4B text QLoRA, balanced AfriInstruct K6 v2 | A100 / 1× A100-SXM4-40GB | claimed · 2026-12-03 12:46 | One epoch, pinned Unsloth NF4 checkpoint `db0150b`, BF16 compute, rank 8, alpha 8, dropout 0, 8-bit AdamW, LR `2e-5`, five warmup steps, batch 1 × accumulation 4, seed 3407, 4,096-token packing. Artifacts under `outputs/<run-id>/` on the A100. [Runner](gemma4_e2b_afriinstruct_qlora_full.py) · [K6 v2 data plan](EXPERIMENT_HANDOFF.md#a100--unsloth-afriinstruct) |
 | `afriinstruct-nf4-base-eval-full` | AfriQA, NTREX, and SIB-200 evaluation | A100 | running · public snapshot 2026-12-03 09:06 | Check the current files before taking over. [Handoff](EXPERIMENT_HANDOFF.md#a100--unsloth-afriinstruct) |
 | `afriinstruct-nf4-adapter-step1000-eval-full` | Same suite, step-1,000 adapter | A100 | running · public snapshot 2026-12-03 09:06 | Check the current files before taking over. [Handoff](EXPERIMENT_HANDOFF.md#a100--unsloth-afriinstruct) |
 | `gemma4-e2b-afriinstruct-qlora-1k` | NF4 QLoRA training | A100 | completed · public report | The final adapter and step-1,000 checkpoint are available on the A100. [Run report](UNSLOTH_AFRIINSTRUCT_REPORT.md#reproduce-locate-and-resume) |
