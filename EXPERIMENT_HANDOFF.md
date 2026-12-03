@@ -2,11 +2,13 @@
 
 Snapshot from the A100 workspace on 2026-12-03 (UTC).
 
+Use the [shared experiment run log](EXPERIMENT_RUN_LOG.md) on `main` for current status, claims, and results.
+
 ## Sync the code and pick up work
 
 - Use the shared Unsloth `main` branch on both machines. Use short-lived branches when an experiment needs code or recipe changes. For GPU jobs, record the Git commit and use one owner and one output directory per run, for example `outputs/<experiment>-<host>-<run-id>/`.
 - The A100 checkout was at Unsloth `1d98612c3b4e7e3ed93629ac2e839cc65997e55b` on `main`. The evaluator expects a sibling checkout named `Automodel`. Its scorer and seven benchmark files were verified against the local run manifests at AutoModel `4734ed78fff4df0cdd1dfd93a42f9dd0128be663`. Use that commit or match the manifest hashes. Keep any existing work in the receiving checkout.
-- **Suggested split.** The A100 finishes the active Unsloth AfriInstruct evaluation. The other machine checks for an existing K14 author-suite run or result, then takes the K14 evaluation if it is still open and has the checkpoint. Update this handoff with the hostname, run ID, status, and output location when taking a job.
+- **Suggested split.** The A100 finishes the active Unsloth AfriInstruct evaluation. The other machine checks for an existing K14 author-suite run or result, then takes the K14 evaluation if it is still open and has the checkpoint. Record the claim in the shared run log.
 
 ## A100 · Unsloth AfriInstruct
 
