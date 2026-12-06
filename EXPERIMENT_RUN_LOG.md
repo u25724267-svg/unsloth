@@ -24,3 +24,7 @@ Use one row per run. For new runs, the last column can link to a manifest with t
 | `k14-step999-author-suite` | K14 author-suite evaluation | Unclaimed | unverified · public snapshot 2026-12-03 | Check for an existing result before claiming. [Handoff](EXPERIMENT_HANDOFF.md#other-machine--nemo-automodel) |
 
 The [Unsloth run report](UNSLOTH_AFRIINSTRUCT_REPORT.md) and [cross-machine report](AFRICAN_LANGUAGE_SFT_REPORT_ADDENDUM.md) cover earlier runs.
+
+## Tiny Aya K6 launch preflight
+
+2026-12-06 09:36 UTC. Launch pending for `aya-base-k6-afriscience-qlora-a100` and `aya-earth-k6-afriscience-qlora-a100`, one A100-SXM4-40GB each on the A100 host. Both GPUs were visible and idle. Hugging Face returned HTTP 403 for both pinned Cohere checkpoints with the configured credential. Wait for model access before publishing data preparation or run claims. No data preparation, smoke test, or training job started. Code base `bac9af8af`, local recipe SHA-256 `386148ff5f8da82d61b372528e81d1b9bd857bb68a6069826caa9b4267fbe708`, seed 3407. Model revisions are Base `d62ac17e241c871fc52e9a95d7b0e2615189d7d5` and Earth `0624fafbe200f930b89566fc4ec4da314ba48d89`. Both runs use K6 P2 v2 (summary SHA-256 `ac39fc5d90a2f53869fb790334472b2f9ce36482a0a82dbce226afd6aad4331c`).
