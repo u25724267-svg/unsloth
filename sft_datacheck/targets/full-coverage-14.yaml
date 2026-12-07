@@ -1,0 +1,87 @@
+# What an SFT dataset should cover so that the model improves on what afirka-llm-eval measures.
+#
+# Source: afirka-llm-eval, configs/language_sets.yaml (language set `full-coverage-14`) and
+# docs/coverage.md (the 9 benchmarks grouped into 7 task types), as of 2026-12-07.
+# If the eval's language set or benchmarks change, change this file to match.
+#
+# Copy this file and edit it to check a dataset against a different goal:
+#   python -m sft_datacheck data.jsonl --target path/to/my-target.yaml
+
+name: full-coverage-14
+description: >-
+  The 14 African languages that every afirka-llm-eval benchmark ships, and the 7 task types those
+  benchmarks score.
+
+# Language codes are ISO 639-3 as used by the eval. Datasets may use other spellings (sw, swh,
+# Swahili, zul_Latn, ...): sft_datacheck/langs.py maps them to these codes.
+languages: [amh, hau, ibo, kin, lin, lug, orm, sna, sot, swa, wol, xho, yor, zul]
+
+# Rows in these languages are not counted as "off target" (English and French are the eval's
+# reference languages and the usual instruction language).
+also_ok: [eng, fra]
+
+thresholds:
+  language_min_rows: 500          # fewer rows than this: the language counts as missing
+  language_min_share: 0.03        # less than this share of all rows: the language is thin
+  task_min_rows: 500              # same two rules for each task type
+  task_min_share: 0.03
+  cell_min_rows: 100              # one language x one task type
+  translation_min_direction_share: 0.2   # English->X and X->English should each be at least this
+                                          # share of a language's translation rows
+  label_mismatch_warn: 0.02       # share of rows whose text is not in the language their label says
+  label_mismatch_fail: 0.10
+  label_english_warn: 0.05        # share of rows labelled as an African language whose text reads as English
+  contamination_warn_pct: 1.0     # % of one benchmark's test items (one language) found in the data
+  contamination_fail_pct: 5.0
+
+# The 7 task types, in the order the report lists them. `fit` says what the eval expects the model
+# to produce, and how sft_datacheck checks whether the training rows teach that.
+tasks:
+  knowledge:
+    label: Knowledge questions
+    eval: AfriMMLU (5 school subjects, multiple choice, answer A-D)
+    fit:
+      kind: mcq_share
+      min: 0.2
+      expects: multiple-choice questions answered with one letter A-D
+  nli:
+    label: Sentence-pair reasoning (NLI)
+    eval: AfriXNLI (entailment / neutral / contradiction)
+  maths:
+    label: Maths word problems
+    eval: AfriMGSM (grade-school maths, final number is scored)
+    fit:
+      kind: final_number_share
+      min: 0.5
+      expects: an answer that ends in the final number
+  reading:
+    label: Reading comprehension
+    eval: Belebele (passage + question, multiple choice)
+  translation:
+    label: Translation
+    eval: FLORES-200, English -> language and language -> English
+  classification:
+    label: Classification
+    eval: INJONGO intent (40 intents) and SIB-200 topic (7 topics)
+    fit:
+      kind: subkind_share
+      subkinds: [intent, topic]
+      min: 0.2
+      expects: intent detection and topic classification
+  extraction:
+    label: Information extraction
+    eval: INJONGO slot filling (23 slot types)
+    fit:
+      kind: label_overlap
+      min: 0.2
+      expects: the 23 INJONGO slot types
+      ignore: [DATE]      # shared with ordinary NER, so it says nothing about slot filling
+      labels: [ACCOUNT_TYPE, ARTIST_NAME, BANK_NAME, BILL_TYPE, CALENDAR_EVENT, CITY_OR_PROVINCE,
+               COUNTRY, CURRENCY, DATE, DISH_OR_FOOD, HOTEL_NAME, LANGUAGE_NAME, MEAL_PERIOD, MONEY,
+               MUSIC_GENRE, NUMBER, PAYMENT_COMPANY, PERSONAL_NAME, PLACE_NAME, RESTAURANT_NAME,
+               SHOPPING_ITEM, SONG_NAME, TIME]
+
+# Optional contamination screen (--eval-repo): these benchmarks' test sets are searched for in the
+# training data with afirka-llm-eval's `eval.contamination` (13-word overlap).
+contamination_benchmarks: [afrimmlu, afrixnli, afrimgsm, flores200_en2x, flores200_x2en, belebele,
+                           injongo_intent, injongo_slots, sib200]

@@ -1,0 +1,4 @@
+pyyaml
+huggingface_hub
+fasttext-numpy2
+# optional: pyarrow (parquet input), datasets (hf: input), pytest (tests)
