@@ -1,0 +1,73 @@
+{
+  "models": {
+    "base": {
+      "repo_id": "CohereLabs/tiny-aya-base",
+      "revision": "d62ac17e241c871fc52e9a95d7b0e2615189d7d5"
+    },
+    "earth": {
+      "repo_id": "CohereLabs/tiny-aya-earth",
+      "revision": "0624fafbe200f930b89566fc4ec4da314ba48d89"
+    }
+  },
+  "runs": {
+    "base": {
+      "id": "aya-base-k6-afriscience-qlora-a100-wandb",
+      "gpu_index": 0,
+      "port": 8890
+    },
+    "earth": {
+      "id": "aya-earth-k6-afriscience-qlora-a100-wandb",
+      "gpu_index": 1,
+      "port": 8891
+    }
+  },
+  "tracking": {
+    "entity": "dsfsi",
+    "project": "unsloth-sft-runs"
+  },
+  "source_mixture": {
+    "name": "K6 P2 v2",
+    "summary_sha256": "ac39fc5d90a2f53869fb790334472b2f9ce36482a0a82dbce226afd6aad4331c"
+  },
+  "source_parquet": {
+    "train": {
+      "rows": 153273,
+      "sha256": "e20592b6fb580b4470c8c9490b887eb3fef075c6505c7950044911e97b73f284"
+    },
+    "validation": {
+      "rows": 23470,
+      "sha256": "14ea50c5db3406301040e3365ebc48cb972979bb599b4ca3ef2c0eacc9c5efbc"
+    }
+  },
+  "request": {
+    "enable_wandb": true,
+    "wandb_project": "unsloth-sft-runs",
+    "training_type": "LoRA/QLoRA",
+    "load_in_4bit": true,
+    "local_datasets": ["tiny-aya-k6-p2-v2/train.parquet"],
+    "local_eval_datasets": ["tiny-aya-k6-p2-v2/validation.parquet"],
+    "format_type": "auto",
+    "max_seq_length": 2048,
+    "num_epochs": 10,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": "2e-4",
+    "lr_scheduler_type": "linear",
+    "warmup_steps": 5,
+    "weight_decay": 0.01,
+    "optim": "adamw_8bit",
+    "eval_steps": 0.1,
+    "early_stopping_patience": 2,
+    "random_seed": 3407,
+    "packing": false,
+    "train_on_completions": false,
+    "gradient_checkpointing": "unsloth",
+    "lora_r": 64,
+    "lora_alpha": 64,
+    "lora_dropout": 0.0,
+    "use_rslora": false,
+    "use_loftq": false,
+    "use_dora": false,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  }
+}
