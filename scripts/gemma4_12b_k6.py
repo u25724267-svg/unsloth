@@ -192,7 +192,7 @@ def tracker(output, run_id, mode, resume):
         entity="dsfsi", project="unsloth-sft-runs",
         group="gemma4-12b-k6-p2-nf4-r8", name=run_id, job_type=mode,
         id=id_file.read_text().strip() if resume else None, resume="must" if resume else None,
-        tags=["gemma4-12b", "kseries", "k6", "p2", "qlora", "slurm"],
+        tags=["gemma4-12b", "kseries", "k6", "p2", "qlora", "slurm" if os.getenv("SLURM_JOB_ID") else "standalone"],
         config={"model": MODEL, "model_revision": REVISION, "recipe_commit": RECIPE, "seed": SEED},
     )
     id_file.write_text(run.id + "\n")
